@@ -1,0 +1,57 @@
+#dependencias
+npm install --save express express-handlebars
+
+#Dependencia de desarrollo
+npm install --save-dev nodemon
+
+#****Dependencias de Base de Datos y Utilidades****
+#Variables de Entorno.
+npm install dotenv
+
+#ODM para MongoDB.
+npm install mongoose
+
+#Generador de IDs Únicos Cortos.
+npm install shortid
+
+#Generador de Slugs URL Amigables.
+npm install slug
+
+#****Dependencias de Sesiones y Cookies****
+#Gestión de Sesiones (Middleware).
+npm install express-session
+
+#Almacén de Sesiones para MongoDB.
+npm install connect-mongo
+
+#Middleware de Cookies.
+npm install cookie-parser
+
+#Escribir código JavaScript moderno (@babel/core, @babel/preset-env).
+#Empaquetar y optimizar ese código en un archivo final (webpack, webpack-cli).
+npm install --save-dev @babel/core @babel/preset-env babel-loader webpack webpack-cli
+
+#múltiples comandos de forma simultánea
+npm install --save concurrently
+
+#Hasiar Password
+npm install --save bcrypt
+
+#Mensajes y validacion
+npm install --save connect-flash express-validator
+
+#Iniciar sesion
+npm install --save passport passport-local
+
+#axios y sweetaler
+npm install --save axios sweetalert2
+
+#Subir imagen
+npm install --save multer
+
+#para envios de correo
+npm install --save nodemailer
+npm install nodemailer-express-handlebars@4.0.0
+
+#Para errores
+npm install --save http-errors

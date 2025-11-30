@@ -1,0 +1,52 @@
+<main class="contenedor">
+    <form action="/vacantes/editar/{{vacante.url}}" method="POST" class="default-form">
+        <h3>Información General</h3>
+
+        <div class="campo">
+            <label>Titulo</label>
+            <input type="text" name="titulo" placeholder="Ej: React Developer" value="{{vacante.titulo}}">
+        </div>
+        <div class="campo">
+            <label>Empresa</label>
+            <input type="text" value="{{vacante.empresa}}" name="empresa" placeholder="Empresa Contrata" required>
+        </div>
+        <div class="campo">
+            <label>Ubicación</label>
+            <input type="text" name="ubicacion" value="{{vacante.ubicacion}}" placeholder="Ej: Venzuela o Remoto" required>
+        </div>
+        <div class="campo">
+            <label>Salaria (USD)</label>
+            <input type="text" value="{{vacante.salario}}" name="salario" placeholder="Ej: 500 USD" required>
+        </div>
+        <div class="campo">
+            <label>Contrato</label>
+            <select name="contrato" id="">
+                {{#tipoContrato vacante.contrato}}
+                    <option value="" disabled selected>--Seleciona--</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Tiempo Completo">Tiempo Completo</option>
+                    <option value="Medio Tiempo">Medio Tiempo</option>
+                    <option value="Por Proyecto">Por Proyecto</option>
+                {{/tipoContrato}}
+            </select>
+        </div>
+        <h3>Descripción del Puesto</h3>
+        <div class="campo descripcion">
+            <label>descripción</label>
+            <input type="hidden" value="{{{vacante.descripcion}}}" id="x" name="descripcion">
+            <trix-editor input="x"></trix-editor>
+        </div>
+
+        <h3>Conocimientos</h3>
+        <ul class="lista-conocimientos">
+            {{#seleccionarSkills vacante.skills}}
+            {{/seleccionarSkills}}
+        </ul>
+
+        <div class="campo centrar-horizontal">
+            <input type="hidden" name="skills" id="skills">
+            <input type="submit" class="btn btn-azul" value="Guardar Cambio">
+        </div>
+
+    </form>
+</main>

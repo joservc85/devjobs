@@ -71,23 +71,24 @@ app.use('/', router());
 
 // 404 pagina no existente
 app.use((req, res, next) => {
-    next(createError(404,'No Encotrado'))
-})
+    next(createError(404, 'No Encontrado'));
+});
 
 // Administracion de errores
 app.use((error, req, res, next) => {
-    res.locals.mensaje = error.message;
-    const status = error
-    res.locals.status = status;
-    res.status(status);
+    const status = error.status || 500;
 
+    res.locals.mensaje = error.message;
+    res.locals.status = status;
+
+    res.status(status);
     res.render('error');
-})
+});
 
 // Dejar que asigne puerto
 const host = '0.0.0.0';
-const port = process.env.PORT;
+const port = process.env.PORT || 3000;
 
 app.listen(port, host, () => {
-    console.log('El servidor esta funcionando');
-})
+  console.log(`El servidor está funcionando en el puerto ${port}`);
+});

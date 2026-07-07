@@ -6,8 +6,12 @@
   "scripts": {
     "dev": "nodemon ./index",
     "desarrollo": "concurrently \"npm run dev\" \"npm run watch\" ",
-    "start" : "node ./index.js",
-    "watch": "webpack --watch --mode development"
+    "start": "node ./index.js",
+    "watch": "webpack --watch --mode development",
+    "build": "webpack --mode production"
+  },
+  "engines": {
+    "node": "20.x"
   },
   "repository": {
     "type": "git",
@@ -39,7 +43,7 @@
     "passport-local": "^1.0.0",
     "session": "^0.1.0",
     "shortid": "^2.2.17",
-    "slug": "^11.0.1",
+    "slug": "^8.2.3",
     "sweetalert2": "^11.26.3"
   },
   "devDependencies": {
